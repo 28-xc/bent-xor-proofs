@@ -1,0 +1,163 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\wt}{wt}
+\newtheoremstyle{cnplain}{.7em}{.5em}{\normalfont}{}{\bfseries}{\hspace{.3em}}{.3em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\ctexset{section={format={\raggedright\large\bfseries},beforeskip=1.0em,afterskip=.48em},
+  subsection={format={\raggedright\normalsize\bfseries},beforeskip=.75em,afterskip=.4em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{plain}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=2500
+\hypersetup{pdftitle={两个 bent 函数异或的切片重量整除性},pdfauthor={}}
+\begin{document}
+\begin{center}
+{\zihao{2}\bfseries 两个 bent 函数异或的切片重量整除性\par}
+\end{center}
+\vspace{.3em}
+\begingroup
+\small
+\noindent\textbf{摘要}\quad 存在代数次数至多为六的十二变量布尔函数，不能写成两个 bent 函数之和。我们证明，若一个十二变量布尔函数的支撑包含在给定的八维切片内，且该函数可写成两个 bent 函数之和，则其汉明重量必为 $16$ 的倍数。本文构造的十六个函数都满足这一支撑条件，而它们的汉明重量之和为 $1400$，故其中至少有一个不能作此分解。\par
+\vspace{.35em}
+\noindent\textbf{关键词}\quad 布尔函数、有限 Fourier 分析、重量整除性、双计数\par
+\endgroup
+
+\section{问题与主要结论}
+
+设 $n$ 为正偶数。每个代数次数至多为 $n/2$ 的 $n$ 变量布尔函数能否写成两个 $n$ 变量 bent 函数之和？这一问题由 Tokareva \cite{Tokareva2011} 提出，Carlet 将其列为公开问题~2\,\cite[第~210~页]{Carlet2014}。
+
+记 $\F$ 为二元域，布尔函数的加法表示逐点异或。布尔函数 $h\colon\F^d\to\F$ 的汉明重量为
+\[
+\wt(h)=\bigl|\{z\in\F^d:h(z)=1\}\bigr|,
+\]
+非零布尔函数的代数次数等于其代数正规形中单项式的最高次数。以 $\xi\cdot z$ 表示 $\F^d$ 上的标准点积，$h$ 的 Walsh 系数为
+\[
+W_h(\xi)=\sum_{z\in\F^d}(-1)^{h(z)+\xi\cdot z}.
+\]
+当 $d$ 为偶数且所有 $\xi\in\F^d$ 均满足 $|W_h(\xi)|=2^{d/2}$ 时，称 $h$ 为 bent 函数。
+
+取 $n=12$，将坐标写成
+\[
+(y,u,v)\in\F^4\times\F^4\times\F^4,
+\qquad x=(u,v)\in\F^8,
+\qquad e=(1,1,1,1)\in\F^4.
+\]
+
+\begin{theorem}\label{thm:existence}
+对每个 $c=(c_1,c_2,c_3,c_4)\in\F^4$，定义布尔函数
+\[
+g_c(y,u,v)=(y_1y_2y_3y_4)\sum_{i=1}^4c_i u_i v_i,
+\]
+其中运算均在 $\F$ 中进行。每个 $g_c$ 的代数次数至多为六，且该函数族中至少有一个成员不能表示为两个十二变量 bent 函数的逐点异或。
+\end{theorem}
+
+所有 $g_c$ 都在切片 $y=e$ 之外为零。
+
+\clearpage
+\section{八维切片上的重量整除性}
+
+\begin{lemma}\label{lem:divisibility}
+设 $g\colon\F^4\times\F^8\to\F$ 在十二维空间的八维切片 $\{e\}\times\F^8$ 之外为零。若存在十二变量 bent 函数 $f_1,f_2$ 使 $g=f_1+f_2$，则 $16\mid\wt(g)$。
+\end{lemma}
+
+\begin{proof}
+定义 $H\colon\F^8\to\{0,1,-1\}$ 及其无归一化 Fourier 变换为
+\[
+H(x)=(-1)^{f_1(e,x)}\mathbf{1}_{\{g(e,x)=1\}},
+\qquad
+\widehat H(a)=\sum_{x\in\F^8}H(x)(-1)^{a\cdot x},
+\quad a\in\F^8.
+\]
+
+由 $f_2=f_1+g$，两个符号值在 $g=0$ 处相等，在 $g=1$ 处相反。只取前四位为零的十二维频率 $(0,a)\in\F^4\times\F^8$，利用切片外的相消可得
+\begin{align*}
+W_{f_1}(0,a)-W_{f_2}(0,a)
+&=\sum_{y\in\F^4}\sum_{x\in\F^8}
+\left((-1)^{f_1(y,x)}-(-1)^{f_2(y,x)}\right)(-1)^{a\cdot x}\\
+&=2\sum_{x\in\F^8}(-1)^{f_1(e,x)}
+\mathbf{1}_{\{g(e,x)=1\}}(-1)^{a\cdot x}\\
+&=2\widehat H(a).
+\end{align*}
+十二变量 bent 函数的 Walsh 系数均为 $64$ 或 $-64$，因而
+\[
+\widehat H(a)\in\{0,64,-64\}
+\qquad(a\in\F^8).
+\]
+
+八维字符的正交关系为
+\[
+\sum_{a\in\F^8}(-1)^{a\cdot(x+z)}
+=\begin{cases}
+256,&x=z,\\
+0,&x\ne z.
+\end{cases}
+\]
+当 $x=z$ 时，每项均为一。当 $x\ne z$ 时，选取 $x+z$ 中一个非零坐标，将频率按该坐标翻转配对，每对字符值相消。展开平方并应用这一正交关系，得到 Parseval 等式
+\begin{align*}
+\sum_{a\in\F^8}\widehat H(a)^2
+&=\sum_{x,z\in\F^8}H(x)H(z)
+\sum_{a\in\F^8}(-1)^{a\cdot(x+z)}\\
+&=256\sum_{x\in\F^8}H(x)^2
+=256\wt(g).
+\end{align*}
+最后一个等号使用了 $H(x)^2=\mathbf{1}_{\{g(e,x)=1\}}$ 及 $g$ 的支撑条件。
+
+令 $N$ 为满足 $\widehat H(a)\ne0$ 的频率个数。平方和的每个非零项均为 $64^2=4096$，故 $256\wt(g)=4096N$，即 $\wt(g)=16N$。
+\end{proof}
+
+\clearpage
+\section{函数族总重量的双计数}
+
+\begin{proof}[定理~\ref{thm:existence} 的证明]
+展开 $g_c$ 的表达式，得到其代数正规形
+\[
+g_c(y,u,v)=\sum_{i=1}^4c_i\,y_1y_2y_3y_4u_iv_i.
+\]
+当 $c\ne0$ 时，上式是若干互异六次单项式之和，故 $\deg g_c=6$；当 $c=0$ 时，$g_c=0$。因 $y_1y_2y_3y_4$ 仅在 $y=e$ 时为一，引理~\ref{lem:divisibility} 的支撑条件对每个 $g_c$ 都成立。
+
+记 $S=\sum_{c\in\F^4}\wt(g_c)$。在切片 $y=e$ 上对 $(u,v)$ 计数，有
+\begin{align*}
+S
+&=\sum_{c\in\F^4}\sum_{u,v\in\F^4}
+\mathbf{1}_{\{\sum_{i=1}^4c_i u_i v_i=1\}}\\
+&=\sum_{u,v\in\F^4}
+\left|\left\{c\in\F^4:
+\sum_{i=1}^4c_i u_i v_i=1\right\}\right|.
+\end{align*}
+
+固定 $(u,v)$，记 $t(u,v)=(u_1v_1,u_2v_2,u_3v_3,u_4v_4)\in\F^4$。若 $t(u,v)=0$，则没有参数使 $c\cdot t(u,v)=1$，这一输入对总重量的贡献为零。每个坐标对 $(u_i,v_i)\in\F^2$ 有三种取值使 $u_iv_i=0$，故这样的输入共有 $3^4$ 个。
+
+若 $t(u,v)\ne0$，则 $c\mapsto c\cdot t(u,v)$ 是 $\F^4$ 上的非零线性泛函。选取满足 $t_j(u,v)=1$ 的坐标后，其余三个参数分量可任意取值，而方程 $c\cdot t(u,v)=1$ 唯一确定 $c_j$，所以恰有 $2^3=8$ 个参数映为一。全部输入 $(u,v)$ 共有 $4^4$ 个，因此
+\begin{equation}\label{eq:total-weight}
+S=8(4^4-3^4)=1400\equiv8\pmod{16}.
+\end{equation}
+
+若每个 $g_c$ 都能写成两个十二变量 bent 函数之和，由引理~\ref{lem:divisibility}，每一项 $\wt(g_c)$ 都是 $16$ 的倍数，其和 $S$ 亦然。这与式~\eqref{eq:total-weight} 矛盾，故至少有一个 $g_c$ 不能作此分解。
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\raggedright
+\bibitem{Tokareva2011}
+N. Tokareva. On the number of bent functions from iterative constructions: lower bounds and hypotheses.
+\emph{Advances in Mathematics of Communications}, 2011, \textbf{5}(4), 609--621.
+\href{https://doi.org/10.3934/amc.2011.5.609}{\nolinkurl{10.3934/amc.2011.5.609}}.
+\bibitem{Carlet2014}
+C. Carlet. Open Problems on Binary Bent Functions.
+In \c{C}. K. Ko\c{c} (ed.), \emph{Open Problems in Mathematics and Computational Science}.
+Springer, Cham, 2014, 203--241.
+\href{https://doi.org/10.1007/978-3-319-10683-0_10}{\nolinkurl{10.1007/978-3-319-10683-0_10}}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,113 @@
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[left=28mm,right=28mm,top=24mm,bottom=26mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\urlstyle{same}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\DeclareMathOperator{\wt}{wt}
+\newtheoremstyle{cnplain}{.7em}{.5em}{\normalfont}{}{\bfseries}{\hspace{.3em}}{.3em}{}
+\theoremstyle{cnplain}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\renewcommand{\proofname}{证明}
+\ctexset{section={format={\raggedright\large\bfseries},beforeskip=1.0em,afterskip=.48em},
+  subsection={format={\raggedright\normalsize\bfseries},beforeskip=.75em,afterskip=.4em}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{plain}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=2500
+\hypersetup{pdftitle={一个不能写成两个 bent 函数之和的八变量四次布尔函数},pdfauthor={}}
+\begin{document}
+\begin{center}
+{\zihao{2}\bfseries 一个不能写成两个 bent 函数之和的\\八变量四次布尔函数\par}
+\end{center}
+\vspace{.3em}
+\begingroup
+\small
+\noindent\textbf{摘要}\quad 八变量四次布尔函数 $g=x_6x_7(x_0x_1+x_2x_3+x_4x_5)$ 不能写成两个 bent 函数之和。若有这样的分解，则对两个符号函数之差，任何 Walsh 字符与它的内积都是 $32$ 的倍数。我们给出字符的一个整数线性组合，使相应的内积等于 $\pm16$，由此得到矛盾。\par
+\vspace{.35em}
+\noindent\textbf{关键词}\quad 布尔函数、逐点异或、Walsh 系数、字符\par
+\endgroup
+
+\section{问题与结论}
+
+Tokareva \cite{Tokareva2011} 提出了以下问题：设 $n$ 为正偶数，代数次数至多为 $n/2$ 的 $n$ 变量布尔函数是否都能写成两个 $n$ 变量 bent 函数之和？这里的和指逐点异或。Carlet 将其列为公开问题~2\,\cite[第~210~页]{Carlet2014}。
+
+对 $a,x\in\F^8$，记 $\langle a,x\rangle=\sum_{i=0}^7a_ix_i\in\F$，令 $\chi_a(x)=(-1)^{\langle a,x\rangle}$。布尔函数 $f\colon\F^8\to\F$ 的 Walsh 系数为
+\[
+W_f(a)=\sum_{x\in\F^8}(-1)^{f(x)+\langle a,x\rangle}.
+\]
+指数中的加法在 $\F$ 中进行，求和在 $\Z$ 中进行。函数 $f$ 为 bent 函数，当且仅当所有 Walsh 系数均为 $\pm16$。
+
+\begin{theorem}
+在 $\F^8$ 上定义布尔函数
+\[
+g(x)=x_6x_7(x_0x_1+x_2x_3+x_4x_5),
+\qquad x\in\F^8,
+\]
+其中多项式运算在 $\F$ 中进行。则 $\deg g=4$，且 $g$ 不能表示为两个八变量 bent 函数的逐点异或。
+\end{theorem}
+
+\section{字符线性组合的整除性}
+
+\begin{lemma}
+设 $f,h\colon\F^8\to\F$ 均为 bent 函数，记 $d(x)=(-1)^{f(x)}-(-1)^{h(x)}$。任取整数 $c_a$（$a\in\F^8$），令 $K=\sum_{a\in\F^8}c_a\chi_a$，则
+\begin{equation}
+\sum_{x\in\F^8}K(x)d(x)\in32\Z.
+\label{eq:divisibility}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+每个频率处都有 $\sum_x\chi_a(x)d(x)=W_f(a)-W_h(a)\in\{0,\pm32\}$，因为两个 Walsh 系数均为 $\pm16$。交换有限和得到
+\[
+\sum_{x\in\F^8}K(x)d(x)
+=\sum_{a\in\F^8}c_a\bigl(W_f(a)-W_h(a)\bigr)\in32\Z.
+\]
+\end{proof}
+
+\begin{proof}[定理的证明]
+展开 $g$ 得到 $x_0x_1x_6x_7$、$x_2x_3x_6x_7$ 和 $x_4x_5x_6x_7$ 三个不同的平方自由单项式，故 $\deg g=4$。
+
+假设 $g=f+h$，其中 $f,h$ 均为 bent 函数。记 $S=\{x:g(x)=1\}$。在 $S$ 外，$f(x)=h(x)$，故 $d(x)=0$。在 $S$ 上，两者取值相反，$d(x)=2(-1)^{f(x)}$。
+
+把各坐标视为整数 $0$ 或 $1$，令 $t(x)=x_0x_1+x_2x_3+x_4x_5$。在 $S$ 上，$x_6=x_7=1$，且 $t(x)$ 为 $1$ 或 $3$。记 $S_1=\{x\in S:t(x)=1\}$。若 $t(x)=3$ 且 $x\in S$，则 $x$ 只能是全一向量 $u$。
+
+取 $K=4(t-1)$，则 $K$ 在 $S_1$ 上为零。记 $e_i$ 为第 $i$ 个标准基向量。由 $2x_i=1-\chi_{e_i}(x)$，对 $j=0,1,2$ 有
+\[
+4x_{2j}x_{2j+1}
+=\bigl(1-\chi_{e_{2j}}(x)\bigr)\bigl(1-\chi_{e_{2j+1}}(x)\bigr).
+\]
+将三式相加并减去 $4$，由 $\chi_0=1$ 和 $\chi_a\chi_b=\chi_{a+b}$ 得
+\[
+K(x)=-\chi_0(x)-\sum_{i=0}^{5}\chi_{e_i}(x)
++\sum_{j=0}^{2}\chi_{e_{2j}+e_{2j+1}}(x).
+\]
+因此 $K$ 是字符的整数线性组合，满足引理中的整除关系~\eqref{eq:divisibility}。
+
+另一方面，$d$ 在 $S$ 外为零，$K$ 在 $S_1$ 上为零，而 $K(u)=8$。于是
+\[
+\sum_{x\in\F^8}K(x)d(x)=K(u)d(u)=16(-1)^{f(u)}\in\{16,-16\}.
+\]
+这与式~\eqref{eq:divisibility} 矛盾，故所假设的分解不存在。
+\end{proof}
+
+\begin{thebibliography}{9}\small
+\raggedright
+\bibitem{Tokareva2011}
+N. Tokareva. On the number of bent functions from iterative constructions: lower bounds and hypotheses.
+\emph{Advances in Mathematics of Communications}, 2011, \textbf{5}(4), 609--621.
+\href{https://doi.org/10.3934/amc.2011.5.609}{\nolinkurl{10.3934/amc.2011.5.609}}.
+\bibitem{Carlet2014}
+C. Carlet. Open Problems on Binary Bent Functions.
+In \c{C}. K. Ko\c{c} (ed.), \emph{Open Problems in Mathematics and Computational Science}.
+Springer, Cham, 2014, 203--241.
+\href{https://doi.org/10.1007/978-3-319-10683-0_10}{\nolinkurl{10.1007/978-3-319-10683-0_10}}.
+\end{thebibliography}
+\end{document}
